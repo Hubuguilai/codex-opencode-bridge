@@ -1,40 +1,37 @@
 # codex-opencode-bridge
 
-> **2026-10-29 目录更新：** Muse Spark 1.3 Contributor Free、Space Bunny 和 LongCat
-> 已不在当前 API 目录中。下文相关配置和测试属于历史记录，不再作为新安装推荐。
-> 首次安装默认选 Big Pickle；其他模型先查看[当前目录](free-models.md)，不要自动
-> 用收费模型替换缺失的免费 ID。
+> **2026 年 12 月 21 日** · 登录后实测 10 款零价聊天模型，都未能返回文字。
+> 安装前请查看[逐款结果](free-models.md)。下文的 Muse Spark 测试属于历史记录。
 
-让你在 Codex 的模型菜单中选择经过验证的 OpenCode 模型，文件操作和命令仍由
+让你在 Codex 的模型菜单中选择已配置的 OpenCode 模型，文件操作和命令仍由
 Codex 执行。桥接在本机运行，使用官方 OpenCode 运行时和你自己的模型权限。
 
 [English](../README.md) · [账号与模型获取](opencode-access.md) ·
 [验证记录](verification.md) · [发布验收清单](release-readiness.json)
 
-**当前交付为实验性候选 0.2.0-rc.1。** 见[公开版本范围与后续事项](public-release.md)。 安装器已经实现，但还没有完成
+**当前交付为实验性候选 0.2.0-rc.2。** 见[公开版本范围与后续事项](public-release.md)。 安装器已经实现，但还没有完成
 干净电脑上的完整桌面安装验收。升级与模型调整的服务生命周期已通过测试；部分首次
 安装恢复、真实桌面验收及发布版本的完整模型任务验证仍未完成。安装命令成功不等于所有 Codex 功能已经通过验收。
 
 ## 从这里开始
 
 优先验证的平台是 **macOS arm64**。macOS x64 尚未实测，Windows/Linux 桌面安装
-不能视作已支持。请先安装 Codex、**Node.js 22.19+ 和 npm**。首次下载 Router 需要
-Git；文件工具兼容别名需要 Python 3。目前尚未自动安装 Node。
+不能视作已支持。请先安装 Codex。启动脚本可以准备独立的 Node.js 22.19+ 和 npm。
+首次下载 Router 需要 Git，文件工具兼容别名需要 Python 3。
 
 1. 按[OpenCode 账号与模型获取说明](opencode-access.md)登录自己的供应商，并确认
    准确的模型可以在 OpenCode 中回答。密钥只填进本地登录流程，不要发进聊天。
 2. 下载公开仓库，不需要 GitHub 登录或协作者权限。
-3. 在仓库目录执行安装命令，或把下方完整提示词复制给 Codex。
+3. 在仓库目录执行安装命令，或将首页的安装提示复制给 Codex。
 
 ```sh
 git clone https://github.com/Hubuguilai/codex-opencode-bridge.git
 cd codex-opencode-bridge
-node bin/bridge.mjs install
-node bin/bridge.mjs verify --live
+bash scripts/start.sh setup --live
 ```
 
 安装器会复用已有兼容 Router；缺失时下载固定版本，然后安装独立的 OpenCode
-2.0.18、准备默认两款模型、启动本地服务、检查健康状态并注册模型。已有同名供应商
+2.0.18、在首次安装时准备 Big Pickle、启动本地服务、检查健康状态并注册模型。已有同名供应商
 不会被静默覆盖。具体边界见[安装流程](desktop-install.md)。
 安装器还会应用仓库随附、经过文件版本核对的 Router 图片兼容改动，并保留受保护的
 原文件备份；遇到未知版本或已有源码修改会停止，不会直接覆盖。
@@ -44,36 +41,24 @@ node bin/bridge.mjs verify --live
 分别检查上传图片和工具返回图片。验证记录保存在安装目录的 `verification` 子目录，权限受保护。
 排障时可用 `verify --live --route bridge` 单独检查桥接服务。图片验证以模型本身的
 声明能力为准，不把 Router 调用其他模型的图片转述算成该模型的视觉能力。
-最新完整 Router 测试中，两款模型的文字/文件任务、Muse 上传图片和实际工具返回
-图片均通过，并核对了图片字节完整性。[此前失败和最新记录](verification.md#image-byte-integrity-and-task-history-isolation)
+9 月的 Router 测试中，两款模型的文字/文件任务、Muse 上传图片和实际工具返回
+图片均通过，并核对了图片字节完整性。[历史测试记录](verification.md#image-byte-integrity-and-task-history-isolation)
 均已保留，不能据此承诺所有长对话视觉任务都可靠。
 工具返回图片检查要求实际调用 `view_image` 打开指定文件并准确识别图中内容；
 命令或 OCR 替代不算通过。该检查不代表真实桌面菜单、权限拒绝、完整工作流或
-长上下文已经验收。遇到账号权限或限流错误时，停止后续模型检查。
+长上下文已经验收。认证或权限错误会停止验证。上游 429 只停止该模型的检查。
 `doctor` 和 `status` 仍是不会调用模型的只读检查。
 
 成功后完全退出并重新打开 Codex，在模型菜单中选择：
 
 - **Big Pickle (OpenCode Native Bridge)**
-- **Muse Spark 1.3 Contributor Free (OpenCode Native Bridge)**
 
 首次验证建议新建对话。菜单可见、文字回答、文件任务成功和图片理解是不同的检查。
 以前手动配置的模型可能使用旧名称；新安装器遇到身份冲突会停止，不会直接接管。
 
-## 复制给 Codex 的安装 Prompt
+## 给 Codex 的安装提示
 
-```text
-请使用当前 codex-opencode-bridge 仓库维护的安装器完成配置。
-先阅读 README.md、docs/desktop-install.md 和 docs/opencode-access.md。
-检查 macOS、Node 22.19+/npm、Git、Python 3、Codex、已有 Router 和配置，以及我的
-OpenCode 模型访问权限。保留原有 GPT、其他供应商和登录状态。密钥只通过本地登录
-流程输入，不要让我贴到聊天中。执行仓库的 install 命令，遵守现有备份与归属检查，
-不要绕过冲突或删除不完整的安装记录。如果需要我登录或重启 Codex，说明准确步骤。
-安装后运行 verify --live，使用我的模型权限并报告各项结果；然后验证真实菜单，再分别测试文字、读取文件、创建和修改文件、多轮继续任务以及
-适用的权限拒绝。Muse 要分别测试上传图片和 view_image 工具返回图片，使用提示词中
-未透露的图片细节验证。逐项记录实际结果和未验证事项，不要把服务健康或一句问候
-当作完整安装验收，也不要宣称使用效果与原生 GPT 完全一致。
-```
+请使用[中文首页的提示](README.zh-CN.md#第一步让-codex-帮你装)，具体步骤见[安装手册](agent-install.md)。
 
 ## 模型能力与证据
 
@@ -132,7 +117,7 @@ node bin/bridge.mjs status
 - **首次选择模型**：通过 `--models` 指定文档支持的准确 ID。
 - **调整已安装模型**：先结束正在运行的任务，再提供希望保留的完整模型列表。
   只保留 Big Pickle：`node bin/bridge.mjs models --models opencode/big-pickle`。
-  同时启用两款：`node bin/bridge.mjs models --models opencode/big-pickle,opencode/muse-spark-1.3-contributor-free`。
+  同时启用两款：`node bin/bridge.mjs models --models opencode/big-pickle,opencode/mimo-v2.6-flash-free`。
   程序同步更新服务允许调用的模型与菜单目录，保留本地令牌，检查服务后再发布菜单。
   失败时恢复原选择。完成后重新打开 Codex 并验证实际任务。
 - **模型调整中断**：先运行 `node bin/bridge.mjs recover-models`，恢复保存的配置和

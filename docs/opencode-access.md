@@ -1,9 +1,7 @@
 # 从零注册 OpenCode、取得 Key，再交给 Codex 安装
 
-> **2026-10-29 目录更新：** Muse Spark 1.3 Contributor Free、Space Bunny 和 LongCat
-> 已不在当前 API 目录中。下文相关配置和测试属于历史记录，不再作为新安装推荐。
-> 首次安装默认选 Big Pickle；其他模型先查看[当前目录](free-models.md)，不要自动
-> 用收费模型替换缺失的免费 ID。
+> **2026 年 12 月 21 日** · 登录后实测 10 款零价聊天模型，都未能返回文字。
+> 安装前请查看[逐款结果](free-models.md)。下文的 Muse Spark 测试属于历史记录。
 
 你只需要浏览器和已经能正常使用的 Codex。**不需要先装 OpenCode 桌面版，也不需要先买 Go。**
 下面先讲账号路径；只想先试 Big Pickle 的用户，可以直接使用首页的安装 Prompt，
@@ -73,7 +71,7 @@
 
 ## 6. 回到 Codex，只粘贴安装 Prompt
 
-打开[中文首页第二步](README.zh-CN.md#第二步把这一整段复制给-codex)，复制完整 Prompt，
+打开[中文首页第一步](README.zh-CN.md#第一步让-codex-帮你装)，复制完整 Prompt，
 发到一个能正常工作的 **Codex 本地对话**。不需要先克隆仓库或安装 OpenCode。
 
 Codex 会下载项目、准备依赖，并在需要认证时打开本地终端登录入口。
@@ -90,11 +88,8 @@ Codex 会下载项目、准备依赖，并在需要认证时打开本地终端�
 
 ## 7. 确认模型真的可用
 
-让 Codex 完成安装后的自动验证：Big Pickle 要有文字和文件操作结果；选择 Muse 时，
-还要检查图片。全部通过后，完全退出并重新打开 Codex，在模型菜单选择：
-
-- **Big Pickle (OpenCode Native Bridge)**
-- **Muse Spark 1.3 Contributor Free (OpenCode Native Bridge)**（仅当你选择安装）
+先看安装后的文字和文件检查结果。两项都通过后，完全退出并重新打开 Codex，
+在模型菜单里选择通过检查的模型。默认配置是 **Big Pickle (OpenCode Native Bridge)**。
 
 若想在 OpenCode 自己的界面先验证：安装[官方 OpenCode](https://opencode.ai/download)，
 在终端界面输入 `/connect` → **OpenCode Zen** → 输入 Key，然后 `/models` → 搜索
@@ -108,6 +103,7 @@ Codex 会下载项目、准备依赖，并在需要认证时打开本地终端�
 | 找不到 Key | 回到正确工作区 → **API Keys** → **Create API Key**。首页已有 **Copy Key** 也可直接复制。 |
 | `401` / `Invalid API key` | 重新点击网站的复制按钮，在本地登录窗口填写完整 Key；不要复制掩码或把名称当成 Key。 |
 | `403` / `not available in your country` | 检查模型或地区权限。重装桥接、换 Key、充值都不保证解决，先保留可用的 Big Pickle。 |
+| `502` / `upstream_transport` | 检查连接和服务状态。此错误无法说明账号额度是否用尽。 |
 | `429` / quota / rate limit | 查看控制台 **Usage / Billing** 和服务给出的恢复时间，暂停重试。 |
 | 菜单有模型，但不能完成任务 | 把错误文字交给首页的诊断 Prompt；模型出现在菜单不等于权限和工具已经验证成功。 |
 

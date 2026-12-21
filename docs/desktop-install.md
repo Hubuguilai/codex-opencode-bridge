@@ -1,5 +1,9 @@
 # Unified installer candidate
 
+For new setups follow the [current runbook](agent-install.md) and check
+[model availability](free-models.md). The lower-level command below has
+historical defaults that include an ID absent from the current catalog.
+
 The unified command reuses an existing compatible Codex Router. When absent, it
 downloads the source revision pinned in `runtime/router.json`, installs its locked
 Node dependencies and invokes its own installer. Managed upgrades, model-set
@@ -9,7 +13,7 @@ candidate, not the complete README installation promised for the release.
 From the bridge checkout/package, on macOS:
 
 ```sh
-node bin/bridge.mjs install
+node bin/bridge.mjs install --models opencode/big-pickle
 ```
 
 Defaults: install under `~/.local/share/codex-opencode-bridge/desktop`, discover

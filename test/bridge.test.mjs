@@ -219,6 +219,8 @@ for(const scenario of [
  {type:'provider.invalid-request',status:400,message:'Maximum context length exceeded. PRIVATE_SENTINEL',code:'context_length_exceeded',http:400},
  {type:'provider.invalid-request',status:422,message:'Invalid schema for function example. PRIVATE_SENTINEL',code:'upstream_tool_schema',http:422},
  {type:'provider.invalid-request',status:400,message:'Unrecognized setting PRIVATE_SENTINEL',code:'generation_failed',http:502},
+ {type:'provider.transport',message:'connection reset PRIVATE_SENTINEL',code:'upstream_transport',http:502},
+ {type:'provider.transport',status:429,message:'PRIVATE_SENTINEL',code:'upstream_access_or_quota',http:429},
  {type:'unknown',status:500,message:'context_length_exceeded PRIVATE_SENTINEL',code:'generation_failed',http:502},
 ])test(`Provider error ${scenario.code}/${scenario.status} has a safe JSON/SSE outcome`,async t=>{
  const {request,calls}=await fixture(t,(req,res)=>{

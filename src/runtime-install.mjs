@@ -7,7 +7,8 @@ import {fileURLToPath} from 'node:url';
 
 const source=fileURLToPath(new URL('../runtime/',import.meta.url));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-const version='2.0.18';
+const version=JSON.parse(fs.readFileSync(path.join(source,'package.json'),'utf8')).dependencies['@opencode/cli'];
+export {version as runtimeVersion};
 const relativeBinary='node_modules/@opencode/cli/bin/opencode.exe';
 const marker='bridge-runtime.json';
 const fail=message=>{throw new Error(message);};

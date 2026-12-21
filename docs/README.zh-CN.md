@@ -1,12 +1,10 @@
 # 把 OpenCode 的免费模型接进 Codex
 
-继续用 Codex 的界面，在模型菜单里多一个免费模型。
+中转方案已经写好，可以在 Codex 里选 OpenCode 的模型，文件操作仍由 Codex 执行。
+桥接在本机运行，保留原来的模型和登录。
 
-中转方案已经写好。把下面这段 prompt 交给 Codex，让它完成安装和测试，
-重开后选已安装的模型，就可以开始试用文字和代码任务。
-原来的 GPT、其他模型和登录会保留。
-
-不用提前下载仓库、打开终端或手动改配置。
+**2026 年 12 月 21 日实测** · 登录后逐一试了 10 款零价聊天模型，这次都没能返回文字。
+准备新装的话，建议等有模型跑通再装。[查看逐款结果](free-models.md)
 
 [English](../README.md) · [安装操作手册](agent-install.md)
 
@@ -14,41 +12,19 @@
 
 *图里的 Big Pickle 是一个例子，其他候选模型见下表。*
 
-## 可以尝试哪些免费模型？
+## 目前 OpenCode 目录里有哪些免费模型？
 
-目录和官方免费标价核对日期：**2026-10-29**。首次安装仍默认选 Big Pickle。
-**10 月 30 日已分别尝试剩余六款**：MiMo 和 Nemotron 3.5 Lightning 返回限流；
-DeepSeek、Beam、Nemotron 3.5 Super VL 和 GLM 在文字阶段返回生成失败。
-没有模型进入文件工具检查，因此本轮未新增安装配置，历史通过记录仍按原日期保留。
-
-| 当前免费候选 | 在本项目里的路径 |
+| 安装情况 | 文字输入和输出均为零价的模型 |
 | --- | --- |
-| Big Pickle | 默认配置；10 月 29 日文字检查遇到限流，历史文字和文件任务检查通过。 |
-| MiMo-V2.6-Flash Free | 已有实验配置；10 月 30 日文字检查返回限流。 |
-| Flint 40B Free | 10 月 29 日文字检查失败（`generation_failed`），未进入文件工具检查；不加入安装选项。 |
-| Beam Free | 10 月 30 日文字检查返回 `generation_failed`；未新增配置。 |
-| DeepSeek V4.1 Flash Free | 10 月 30 日文字检查返回 `generation_failed`；未新增配置。 |
-| GLM 5.3 Flash Free | 10 月 30 日文字检查返回 `generation_failed`；未新增配置。 |
-| Nemotron 3.5 Lightning Free | 10 月 30 日文字检查返回限流；未新增配置。 |
-| Nemotron 3.5 Super VL Free | 10 月 30 日文字检查返回 `generation_failed`；图片未验证。 |
+| 已有配置 | Big Pickle（默认）、MiMo V2.6 Flash（实验） |
+| 未加入安装选项 | DeepSeek V4.1 Flash 1214、Iceman、Nemotron 3.5 Super VL、Nemotron 3.5 Lightning、Hy4 Flash、SubQ Savant 1.4、Muse Ember 1.1、Flint 1.1 |
 
-**Space Bunny Free、LongCat 2.5 Preview Free、LL Alpha Free，以及 Muse Spark
-1.2／1.3 Contributor Free 已不在当前 API 目录中**，不再建议新安装时选择。
-保留已有配置和历史测试记录，供已有安装诊断使用，不代表当前仍能调用。
-Nemotron 3 Ultra Free 仍有免费标价，但 API 目录中没有。
+分别用官方 OpenCode 2.0.18 和 2.6.6 测了这 10 款，都在文字阶段失败，没进入文件任务。
+本轮没有收到上游 HTTP 429，单凭连接错误无法判断账号还剩多少额度。
 
-与 10 月 17 日相比，新增的免费 ID 只有 Flint。本次实测未通过，因此没有新增它的安装配置。
-上表六款没有维护配置的候选，
-需要先适配并验证，才能通过安装器选择。当前目录里的免费候选中，本项目尚无
-已验证的图片路线。DeepSeek V4.1 与旧 V4 是不同 ID，不会自动替换模型。
-[准确 ID、目录变化和分日期的测试记录](free-models.md) ·
-[10 月 30 日实测结果](receipts/free-models-live-20261030.json)。
-后续诊断确认 Big Pickle 的 429 来自上游免费额度限制，响应未提供具体重置时间。
-单款 429 不能证明免费模型共用同一个额度池，也不能代替其他模型的测试。
-[限流诊断](free-models.md#october-29-quota-diagnosis)。
-
-想试已有配置的 MiMo，可以在安装对话中明确说出模型名，
-让 Codex 按操作手册安装、验证文字和文件任务；失败时报告原因，不自动换模型。
+[准确 ID 和目录变化](free-models.md) ·
+[登录后逐款实测记录](receipts/free-models-live-20261221.json) ·
+[故障诊断](troubleshooting.md)
 
 ## 第一步：让 Codex 帮你装
 
@@ -71,8 +47,8 @@ https://github.com/Hubuguilai/codex-opencode-bridge
 应该选择哪个模型。若失败，请诊断并修复可逆问题，明确仍需我处理的事项。
 ```
 
-第一次先用默认的 **Big Pickle**，不用先选模型，也不必先买 OpenCode Go 订阅。
-Codex 会在安装时检查你当前能否使用它。
+安装器默认检查 Big Pickle。若验证失败，先看返回的错误，无需反复重装或购买 Go。
+
 如果遇到登录或 Apple 开发工具安装提示，完成那个操作后回到同一对话，让它继续。
 
 ![默认安装流程：复制 README 的 prompt，检查通过后重开 Codex，再选 Big Pickle](assets/readme-install-flow.png)
@@ -97,11 +73,11 @@ Codex 会在安装时检查你当前能否使用它。
 
 ## 目前实际测过什么？
 
-2026-09-30 的检查中，Big Pickle 在全新的 OpenCode 用户目录里，无需账号或 Key 就能回答。
-在隔离的客户端状态下，实际 Codex 文字和文件任务、重复安装及卸载也已通过。
+9 月份在隔离环境中，Big Pickle 曾完成文字和文件任务。
+[12 月的复测](free-models.md)未能复现。安装器继续使用 2.0.18，等新版通过这两项检查后再升级。
 
 另一台 Mac 或新的 macOS 用户账号，从首次安装到重开后观察模型菜单，还没有完成独立验收。
-当前版本是实验性预发布版 **0.2.0-rc.1**。
+当前版本是实验性预发布版 **0.2.0-rc.2**。
 
 [实测记录](onboarding-verification.md) · [已验证范围与已知限制](public-release.md)
 
@@ -110,8 +86,7 @@ Codex 会在安装时检查你当前能否使用它。
 <details>
 <summary>免费模型需要账号或 API Key 吗？</summary>
 
-上面的检查中，Big Pickle 无需账号或 Key 即可使用。
-免费供应、限流和地区规则可能变化，安装时会实际检查你能否使用这条路径。
+登录要求、免费供应、地区和限额由 OpenCode 决定。登录成功后还需验证所选模型能否实际回答。
 
 这里接入的是 OpenCode 模型，不会增加原来 GPT 的订阅额度，也不提供共享账号或 Key。
 
@@ -129,7 +104,7 @@ Key 只在那个入口输入，不要发进聊天。
 Big Pickle 用于文字、代码和文件任务，不支持看图。
 
 历史的 Muse Spark 1.3 Contributor Free 配置支持图片传递，但该免费 ID 已不在
-10 月 29 日的 API 目录中，不再建议新安装时选择。已有安装需要先重新确认访问权限，
+12 月 21 日的 API 目录中，不再建议新安装时选择。已有安装需要先重新确认访问权限，
 不要自动替换为收费的 Muse 模型。
 
 Big Pickle 是默认安装路线；MiMo V2.6 Flash Free 有实验性的文字／工具配置。

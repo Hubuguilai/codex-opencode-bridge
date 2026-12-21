@@ -9,7 +9,9 @@ export function onboardingNext(category){
  const actions={
   authentication:'在本地终端运行 bash scripts/start.sh login，选择 OpenCode Zen 并在终端输入自己的 Key。登录后重新运行 setup --live。不要把 Key 发到聊天中。',
   model_access:'当前模型无权限或受地区限制。先在 OpenCode 选择同一模型测试；不要购买其他订阅来盲目重试。见 docs/opencode-access.md。',
-  rate_limit:'当前账号或免费模型已限流。等待供应商给出的恢复时间，不要反复安装或切换 Key。',
+  rate_limit:'该模型返回了限流提示。按供应商给出的恢复时间再试，不要反复安装或切换 Key。其他模型请看各自的测试结果。',
+  upstream_transport:'OpenCode 与模型服务之间的连接失败。请检查服务和网络状态。这个错误无法判断剩余额度，无需重新安装或换 Key。',
+  generation_failed:'OpenCode 未能完成生成，错误信息不足以判断原因。请核对本地诊断记录中的失败阶段和错误类型，不要把密钥或日志发到聊天里。',
   legacy_configuration:'检测到不兼容或已有修改的配置。保留现状，使用 README 的诊断 Prompt；不要删除旧目录或覆盖旧供应商。',
   verification_failed:'安装记录已保留。让 Codex 根据验证记录中的失败类别诊断，不要把服务启动当作模型可用。',
   installation_failed:'安装未完成。保留安装记录，用 README 的诊断 Prompt 检查；需要 recover-* 时先执行对应恢复命令。',

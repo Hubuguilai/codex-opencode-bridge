@@ -66,6 +66,10 @@ test('Shipped embedded error repair matches the independently tested module',()=
  const spec=JSON.parse(fs.readFileSync(new URL('../runtime/router-compatibility.json',import.meta.url)));
  const source=fs.readFileSync(new URL('../src/gateway-error-stream.mjs',import.meta.url),'utf8').replaceAll('export function ','function ');
  assert.ok(spec.files.find(x=>x.path==='src/router.mjs').edits.some(x=>x.after.startsWith(source+'\n')));
- const previous=JSON.parse(fs.readFileSync(new URL('../runtime/router-compatibility-v1.json',import.meta.url)));
- assert.equal(spec.predecessors[0].specHash,hash(JSON.stringify(previous)));
+ for(const version of [1,2]){
+  const previous=JSON.parse(fs.readFileSync(new URL(`../runtime/router-compatibility-v${version}.json`,import.meta.url)));
+  const predecessor=spec.predecessors.find(item=>item.id===previous.id);
+  assert.equal(predecessor.specHash,hash(JSON.stringify(previous)));
+  assert.deepEqual(predecessor.files,Object.fromEntries(previous.files.map(item=>[item.path,item.afterSha256])));
+ }
 });

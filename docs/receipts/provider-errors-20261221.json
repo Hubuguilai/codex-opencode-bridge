@@ -1,0 +1,72 @@
+{
+  "kind": "official-runtime-local-provider-errors",
+  "realProviderInference": false,
+  "sourceSha256": "b1459d2f36ae04d25ba9ed514f3e05801c844972a62fcb134b2f34df47f627fe",
+  "checksPerRun": [
+    {
+      "name": "context",
+      "jsonAndStreamPassed": true,
+      "localProviderRequests": 2
+    },
+    {
+      "name": "tool-schema",
+      "jsonAndStreamPassed": true,
+      "localProviderRequests": 2
+    },
+    {
+      "name": "unknown",
+      "jsonAndStreamPassed": true,
+      "localProviderRequests": 2
+    },
+    {
+      "name": "authentication",
+      "jsonAndStreamPassed": true,
+      "localProviderRequests": 2
+    },
+    {
+      "name": "access",
+      "jsonAndStreamPassed": true,
+      "localProviderRequests": 2
+    },
+    {
+      "name": "quota",
+      "jsonAndStreamPassed": true,
+      "localProviderRequests": 2
+    },
+    {
+      "name": "transport",
+      "jsonAndStreamPassed": true,
+      "localProviderRequests": 2
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-12-21T13:52:29.253Z",
+      "runtime": "2.0.18",
+      "mode": "native-tools",
+      "passed": true,
+      "cleaned": true
+    },
+    {
+      "date": "2026-12-21T13:52:29.253Z",
+      "runtime": "2.0.18",
+      "mode": "text",
+      "passed": true,
+      "cleaned": true
+    },
+    {
+      "date": "2026-12-21T13:52:29.253Z",
+      "runtime": "2.6.6",
+      "mode": "native-tools",
+      "passed": true,
+      "cleaned": true
+    },
+    {
+      "date": "2026-12-21T13:52:29.253Z",
+      "runtime": "2.6.6",
+      "mode": "text",
+      "passed": true,
+      "cleaned": true
+    }
+  ]
+}

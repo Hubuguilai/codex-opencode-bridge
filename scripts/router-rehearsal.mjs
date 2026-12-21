@@ -123,18 +123,23 @@ try{
  }
  if(process.argv.includes('--faults')){
   receipt.failureRoutes=[];
-  for(const [status,code,message] of [[429,'upstream_access_or_quota','Provider returned HTTP 429.'],[504,'request_cancelled','Request cancelled or deadline exceeded.']]){
+  const cases=[
+   [429,'upstream_access_or_quota','Provider returned HTTP 429.','rate_limit','HTTP 429'],
+   [502,'upstream_transport','OpenCode reported a provider transport failure.','upstream_transport','provider transport failure'],
+   [504,'request_cancelled','Request cancelled or deadline exceeded.','timeout','deadline exceeded'],
+  ];
+  for(const [status,code,message,,marker] of cases){
    fault={status,code,message};
    for(const direct of [true,false]){
     const model=models[0];
     const response=await fetch(`http://127.0.0.1:${direct?4698:4696}/v1/responses`,{method:'POST',headers:{authorization:'Bearer '+(direct?internal:caller),'content-type':'application/json'},body:JSON.stringify({model:direct?model.gatewayModel:model.slug,input:'Synthetic fault.',stream:true}),signal:AbortSignal.timeout(15000)});
     const wire=await response.text();
     fs.writeFileSync('generated/fault-wire-'+status+'-'+(direct?'forwarder':'router')+'.txt',wire,{mode:0o600});
-    receipt.failureRoutes.push({route:direct?'forwarder':'router_gateway_forwarder',status,terminalFailure:wire.includes('response.failed'),errorCodePreserved:wire.includes(code),safeMeaningPreserved:status===429?wire.includes('HTTP 429'):wire.includes('deadline exceeded'),falseCompletion:wire.includes('response.completed')});
+    receipt.failureRoutes.push({route:direct?'forwarder':'router_gateway_forwarder',status,terminalFailure:wire.includes('response.failed'),errorCodePreserved:wire.includes(code),safeMeaningPreserved:wire.includes(marker),falseCompletion:wire.includes('response.completed')});
    }
   }
   receipt.clientFailures=[];
-  for(const [status,code,message,expected] of [[429,'upstream_access_or_quota','Provider returned HTTP 429.','rate_limit'],[504,'request_cancelled','Request cancelled or deadline exceeded.','timeout']]){
+  for(const [status,code,message,expected] of cases){
    fault={status,code,message};
    const selected=models[0];
    const result=await verifyClientRoute({model:selected.slug,token:caller,baseUrl:'http://127.0.0.1:4696/v1',catalogEntry:{...bridgeModel,slug:selected.slug},timeoutMs:30000});

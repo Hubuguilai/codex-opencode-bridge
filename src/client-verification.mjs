@@ -18,6 +18,7 @@ export function classifyVerificationError(message=''){
  if(/context_length_exceeded|provider explicitly reported.*context limit/i.test(message))return 'context_limit';
  if(/input_too_large|configured byte limit|request exceeds the byte limit/i.test(message))return 'input_size';
  if(/upstream_tool_schema|invalid_tool_arguments|provider rejected the supplied tool schema/i.test(message))return 'tool_parameters';
+ if(/upstream_transport|OpenCode reported a provider transport failure\./i.test(message))return 'upstream_transport';
  if(/generation_failed|OpenCode generation failed|without a recognized safe error category/i.test(message))return 'generation_failed';
  if(/403|access denied|permission.*model/i.test(message))return 'model_access';
  if(/401|authentication/i.test(message))return 'authentication';

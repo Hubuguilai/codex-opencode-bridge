@@ -1,5 +1,13 @@
 # Roadmap
 
+## 0.2.0-rc.2
+
+- Compare the public zero-price chat catalog with the [December snapshot](docs/free-models.md).
+- Report provider transport failures separately and keep each selected model's
+  verification independent after a provider 429.
+- Keep managed OpenCode at 2.0.18. Revisit 2.6.6 after an authenticated text and
+  Codex file task pass. No installer profiles were added in this revision.
+
 ## 0.2.0-rc.1 delivered scope
 
 - [x] Authenticated local OpenCode v2 runtime and Chat/Responses transport
