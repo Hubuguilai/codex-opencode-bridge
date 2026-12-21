@@ -50,9 +50,11 @@ The lower-level `install` command has different historical defaults: do not
 substitute it for `setup`.
 
 Before selecting any non-default model, read [the dated catalog](free-models.md).
-As of October 29, Muse Contributor Free, Space Bunny and LongCat are absent from
-the API. Keep existing installation records, but do not suggest these as new
-selections or replace them with paid models. Flint has no maintained profile yet.
+On December 21, only Big Pickle and MiMo V2.6 Flash among the ten zero-price
+chat IDs had installer profiles. None passed the signed-in text check.
+Tell users about the latest results before setup. Preserve existing selections.
+Never substitute a different ID or a paid model. A catalog check with
+`npm run models:check` sends no model requests and cannot certify access.
 
 If the user explicitly selected the current experimental MiMo profile:
 
@@ -102,7 +104,11 @@ not evidence that paying or logging in will fix it.
   On return, rerun `setup --live`. Do not use a Go key as a presumed Zen entitlement.
 - **403/region/model missing:** confirm the exact route in OpenCode. Stop that
   model; do not buy access, rotate keys or silently substitute another model.
-- **429:** stop; report provider retry/reset guidance, no reinstall loop.
+- **Provider 429** ends this model's check. Report any retry guidance and let
+  remaining explicitly selected models finish their own checks.
+- **502** with `upstream_transport` indicates a connection failure reported by
+  OpenCode. Check service status and connectivity. With `generation_failed`,
+  the cause is unspecified. Neither code establishes quota exhaustion.
 - **Existing manual Router/bridge:** preserve it. Use read-only `status` and
   `migration-preflight` as appropriate. The experimental legacy migration module
   is not a supported one-click user command. Report the conflict instead of
@@ -110,8 +116,8 @@ not evidence that paying or logging in will fix it.
 
 ## 4. Finish in plain language
 
-Give the installed model names, text/file/image check outcomes, private receipt
-location, and one next action: completely quit/reopen Codex and pick the model in
+Give the installed model names, text/file/image check outcomes and private receipt
+location. Only after success, ask the user to reopen Codex and pick the model in
 a new chat. Do not restart the user's app automatically. If the desktop menu was
 not actually observed, say so. Report partial failure accurately: installed
 services with a failed model check are not a successful installation.

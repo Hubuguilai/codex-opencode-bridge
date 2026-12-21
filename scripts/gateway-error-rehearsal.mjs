@@ -4,7 +4,11 @@ import fs from 'node:fs';import os from 'node:os';import path from 'node:path';i
 import {inspectRouterCompatibility,ensureRouterCompatibility} from '../src/router-compatibility.mjs';
 if(process.argv[2]!=='--router-root'||!process.argv[3])throw Error('Use --router-root with a verified pinned Router checkout.');
 const source=path.resolve(process.argv[3]),target=fs.mkdtempSync(path.join(os.tmpdir(),'bridge-error-rehearsal-'));
-let compatibility;try{compatibility=inspectRouterCompatibility(source);}catch{compatibility=inspectRouterCompatibility(source,{spec:JSON.parse(fs.readFileSync('runtime/router-compatibility-v1.json'))});}
+let compatibility;
+for(const suffix of ['','-v2','-v1']){
+ const spec=JSON.parse(fs.readFileSync(`runtime/router-compatibility${suffix}.json`));
+ try{compatibility=inspectRouterCompatibility(source,{spec});break;}catch(error){if(suffix==='-v1')throw error;}
+}
 const sourceFile=path.join(source,'src/router.mjs'),before=fs.readFileSync(sourceFile);
 fs.mkdirSync('generated',{recursive:true});
 try{

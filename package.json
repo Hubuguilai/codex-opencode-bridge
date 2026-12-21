@@ -1,6 +1,6 @@
 {
   "name": "codex-opencode-bridge",
-  "version": "0.2.0-rc.1",
+  "version": "0.2.0-rc.2",
   "private": true,
   "description": "Experimental local OpenCode v2 bridge with native Codex client-tool relay",
   "type": "module",
@@ -15,6 +15,7 @@
     "start": "node bin/bridge.mjs serve",
     "test": "node --test test/*.test.mjs",
     "test:package": "node scripts/package-check.mjs",
+    "models:check": "node scripts/free-model-catalog.mjs",
     "check": "node scripts/check.mjs",
     "smoke": "node scripts/smoke.mjs",
     "acceptance": "node scripts/native-acceptance.mjs"

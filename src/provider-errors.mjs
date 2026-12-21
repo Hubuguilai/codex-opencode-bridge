@@ -9,6 +9,9 @@ const denialMessages={
 // explanations and return fixed safe messages, never upstream payload text.
 export function providerGenerationError(error){
  if([401,403,429].includes(error?.status))return new BridgeError(error.status,'upstream_access_or_quota',denialMessages[error.status]);
+ if(error?.type==='provider.transport'){
+  return new BridgeError(502,'upstream_transport','OpenCode reported a provider transport failure. Check the connection to the provider before trying this model again.');
+ }
  if(error?.type==='provider.invalid-request'&&[400,413,422].includes(error.status)){
   const message=typeof error.message==='string'?error.message.slice(0,16384):'';
   if(/context_length_exceeded|maximum context length.{0,80}exceed|exceed.{0,80}maximum context length|context window.{0,40}(?:exceed|too (?:large|long))|prompt is too long/i.test(message)){

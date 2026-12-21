@@ -1,21 +1,20 @@
-# Experimental open-source scope — 0.2.0-rc.1
+# Experimental open-source scope — 0.2.0-rc.2
 
-> **Catalog update — 2026-10-29:** Muse Spark 1.3 Contributor Free, Space Bunny
-> and LongCat are absent from the current API. Their profiles and test evidence
-> below are historical, not recommendations for new installations. Start with
-> Big Pickle and consult the [current catalog](free-models.md). Do not substitute
-> paid models for missing free IDs.
+> **December 21, 2026** · None of the ten zero-price chat IDs returned text
+> in the signed-in check. See [current results](free-models.md) before installing.
+> Older examples involving Muse Spark describe a historical profile.
 
 The owner authorized public experimental distribution on 2026-09-30 under the
 repository's MIT license. This is a macOS-first trial, not a stable release or a
 guarantee of feature parity with native GPT. GitHub visibility and the prerelease
 page are the authoritative publication state; this file records intended scope.
 
-Start with [the README](../README.md) or [中文教程](README.zh-CN.md). Big Pickle is
-the default onboarding model. Muse Spark 1.3 Contributor Free is optional and
-requires actual account/region access; payment is not a guaranteed fix for 403.
+Start with [the README](../README.md) or [中文教程](README.zh-CN.md).
+The setup default remains Big Pickle. The managed runtime remains on 2.0.18
+pending a successful signed-in text and file check on a newer version.
+See the [December comparison](receipts/free-models-live-20261221.json).
 
-## Evidence
+## Historical evidence
 
 - 227 tests and macOS/Linux Node 22/24 CI passed for the onboarding implementation.
 - Fresh temporary-home preparation without Node and repeat preparation passed.

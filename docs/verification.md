@@ -1,7 +1,19 @@
-# Verification and model support — 0.2.0-rc.1
+# Verification and model support
 
-This candidate is private and experimental. Passing the adapter tests does not
-certify every model, every Desktop tool, or future provider availability.
+## 0.2.0-rc.2
+
+[December 21 results](free-models.md) cover the signed-in text checks on
+OpenCode 2.0.18 and 2.6.6. No live task passed. The [local HTTP fixture](receipts/provider-errors-20261221.json) exercised
+seven failures on both runtimes in text and native-tools mode, with JSON and
+streaming responses. It never contacted an inference provider.
+
+To repeat the local check with the managed binary, set `OPENCODE_BIN` and run
+`node scripts/provider-error-runtime-check.mjs --live-runtime native-tools`.
+Use `text` for the other mode. To check an isolated official binary, point
+`OPENCODE_BIN` to it and append its expected version, e.g. `2.6.6`.
+This check alone cannot qualify a runtime upgrade.
+
+## Evidence from 0.2.0-rc.1 and earlier
 
 ## October 17 catalog and new-model check
 

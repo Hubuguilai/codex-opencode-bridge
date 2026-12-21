@@ -1,75 +1,89 @@
-# Free-model catalog snapshot — 2026-10-29
+# Free chat models checked on 2026-12-21
 
-The public [OpenCode inference catalog](https://opencode.ai/inference/v1/models)
-and [official pricing table](https://opencode.ai/v2/docs/console/models/#pricing)
-were checked on **2026-10-29 (China Standard Time)**. See the
-[sanitized comparison receipt](receipts/free-models-catalog-20261029.json).
-The catalog-only receipt remains separate from the subsequent
-[October 29 live probe](receipts/free-models-live-20261029.json). Neither check
-changed installed configuration or services. Catalog presence and free pricing
-are separate from successful bridge testing.
+**0 of 10 passed text on either runtime.** The Codex file check requires a
+successful text response, so all ten file checks remain untested. Existing
+profiles stay in place. No model was added or silently substituted.
 
-## Current API candidates
+## Catalog and signed-in results
 
-These eight conversational IDs appear in both the API and the official table
-with free input/output. Availability, eligibility and limits can change.
-Only IDs with a maintained profile in `src/model-profiles.mjs` can be selected by
-the maintained installer. Latest live checks below are from October 30; the
-catalog/prices remain the separate October 29 snapshot.
+The [inference catalog](https://opencode.ai/inference/v1/models) returned the
+same ten zero-price chat IDs with and without a signed-in connection. We require
+`type=chat` and numeric zero prices for both text input and output. This counts
+Big Pickle even without a `-free` suffix and excludes decision models such as
+`jev-1.13-free`. The [pricing page](https://opencode.ai/docs/console/models/)
+also listed `tidepool-alpha-free`, which was absent from this API snapshot.
+We sent no requests to that ID.
 
-| Model | Exact OpenCode ID | Official input/output price | Bridge status |
-| --- | --- | --- | --- |
-| Big Pickle | `opencode/big-pickle` | Free | Default profile; October 29 text check hit rate_limit; historical text/file checks passed. |
-| MiMo V2.6 Flash Free | `opencode/mimo-v2.6-flash-free` | Free | Experimental profile; October 30 text gate returned rate_limit; file tools not reached. |
-| Flint 40B Free | `opencode/flint-40b-free` | Free | October 29 text check failed: generation_failed; file tools not reached; no profile added. |
-| Beam Free | `opencode/beam-free` | Free | October 30 text gate returned generation_failed; file tools not reached; no profile added. |
-| DeepSeek V4.1 Flash Free | `opencode/deepseek-v4.1-flash-free` | Free | October 30 text gate returned generation_failed; file tools not reached; no profile added. |
-| GLM 5.3 Flash Free | `opencode/glm-5.3-flash-free` | Free | October 30 text gate returned generation_failed; file tools not reached; no profile added. |
-| Nemotron 3.5 Lightning Free | `opencode/nemotron-3.5-lightning-free` | Free | October 30 text gate returned rate_limit; file tools not reached; no profile added. |
-| Nemotron 3.5 Super VL Free | `opencode/nemotron-3.5-super-vl-free` | Free | October 30 text gate returned generation_failed; file tools not reached; no profile added. |
+| Catalog name | Exact ID | Installer profile | 2.0.18 | 2.6.6 |
+| --- | --- | --- | --- | --- |
+| Big Pickle | `opencode/big-pickle` | Default | Transport | Transport |
+| MiMo V2.6 Flash | `opencode/mimo-v2.6-flash-free` | Experimental | Transport | Transport |
+| DeepSeek V4.1 Flash 1214 | `opencode/deepseek-v4.1-flash-free` | None | Transport | Transport |
+| Iceman | `opencode/iceman-free` | None | Transport | Transport |
+| Nemotron 3.5 Super VL | `opencode/nemotron-3.5-super-vl-free` | None | Transport | Transport |
+| Nemotron 3.5 Lightning | `opencode/nemotron-3.5-lightning-free` | None | Transport | Transport |
+| Hy4 Flash | `opencode/hy4-flash-free` | None | Transport | Transport |
+| SubQ Savant 1.4 | `opencode/subq-savant-1.4-free` | None | Unspecified | Transport |
+| Muse Ember 1.1 | `opencode/muse-ember-1.1-free` | None | Unspecified | Transport |
+| Flint 1.1 | `opencode/flint-v1.1-free` | None | Unspecified | Transport |
 
-`opencode/jev-1.13-free` is also listed and free-priced. Its System One endpoint
-returns structured decisions rather than conversational text, so it is excluded
-from the eight conversational candidates above.
+**Transport** means OpenCode returned `provider.transport` without a provider
+HTTP status. **Unspecified** means generation failed without a structured cause.
+The bridge produced 502 in both cases. No provider 429 was observed. These
+results cannot establish a quota reset time, a shared limit or a general outage.
 
-## Changes since October 17
+We confirmed the saved account with the official CLI and used isolated client
+state with no paid fallback. For each exact ID and runtime, a real Codex client
+requested a random text marker through the bridge. A passing reply would have
+triggered reading a temporary file, computing a sum, writing the result and
+checking its contents. We did not assess images, maximum context or the Desktop
+picker. The managed OpenCode version stays at **2.0.18**. Version **2.6.6** passed
+local error simulations but did not complete a live text or file task.
 
-Added: **Flint 40B Free** (`opencode/flint-40b-free`).
+The probes preceded the 0.2.0-rc.2 error mapping. Their recorded code is
+`generation_failed`. This revision exposes a structured transport failure as
+`upstream_transport` and keeps the original category when the cause is unknown.
+See [troubleshooting](troubleshooting.md).
 
-Five previously listed IDs are absent from the current API and matching free
-price rows. None is recommended for a new installation:
+[Catalog snapshot](receipts/free-models-catalog-20261221.json) ·
+[Signed-in results by runtime](receipts/free-models-live-20261221.json)
 
-| Model | Exact OpenCode ID | Retained project state |
-| --- | --- | --- |
-| Space Bunny Free | `opencode/space-bunny-free` | Historical profile and evidence retained. |
-| LongCat 2.5 Preview Free | `opencode/longcat-2.5-preview-free` | Historical profile and evidence retained. |
-| LL Alpha Free | `opencode/ll-alpha-free` | No maintained profile. |
-| Muse Spark 1.2 Contributor Free | `opencode/muse-spark-1.2-contributor-free` | No maintained profile. |
-| Muse Spark 1.3 Contributor Free | `opencode/muse-spark-1.3-contributor-free` | Historical image profile and evidence retained. |
+## Changes since October 29
 
-Paid Muse Spark 1.2/1.3 entries remain separate models. Do not silently replace a
-missing free ID with a paid one. Directory absence does not establish permanent
-retirement or prove a failed inference call.
+- The list gained Iceman, Hy4 Flash, SubQ Savant 1.4, Muse Ember 1.1 and Flint 1.1.
+- `flint-40b-free`, `beam-free` and `glm-5.3-flash-free` were absent.
+  Flint 1.1 has a different ID. The bridge keeps existing selections intact.
+- DeepSeek V4.1 Flash now shows the 1214 name under the same ID.
+  The old Muse Spark image profile does not apply to Muse Ember.
+- Historical Space Bunny, LongCat, Nemotron 3 Ultra and Muse Spark profiles
+  remain available to existing installations. Avoid them for new setups.
 
-Nemotron 3 Ultra Free remains in the price table but is absent from the API.
-Its historical profile remains for existing installations, pending revalidation.
-MiMo V2.5 Free, old DeepSeek V4 Flash Free and Ling 3.0 Flash Fin Free also remain
-absent from the API; none is a suggested new selection.
-The [October 17 snapshot](receipts/free-models-catalog-20261017.json) and
-[October 1 snapshot](receipts/free-models-catalog-20261001.json) are preserved.
+## Check for catalog changes
 
-## Bridge compatibility
+Run `npm run models:check` from a checkout. It reads the public catalog once
+without signing in, running inference, updating profiles or modifying the
+snapshot. It compares exact IDs, display names, recommended APIs and advertised
+tool support. A model can leave the list because of a price or type change,
+missing price data or removal. Check upstream before updating documentation.
 
-Six profiles remain in the source for compatibility with existing installations;
-only Big Pickle and MiMo V2.6 Flash Free also appear in today's API catalog.
-Keeping a profile does not certify current upstream access. No profile is added
-or removed in this documentation update. Flint and other candidates without a
-profile require adaptation and live client-tool verification before installation.
+| Exit | Result |
+| --- | --- |
+| 0 | The observed list matches the dated snapshot. |
+| 1 | A difference needs review. |
+| 2 | The catalog could not be verified. |
 
-Only the historical Muse 1.3 profile enables images. Because its free ID is absent,
-there is no currently listed free candidate with a verified image route in this
-project. Model names, VL labels and upstream context metadata do not extend the
-bridge's verified capabilities. No maximum-context claim is added.
+Only add a profile after both signed-in checks succeed on that ID. Keep real
+results separate from catalog changes and synthetic tests. A 429 ends the check
+for that ID. Continue once for each remaining explicitly selected ID.
+
+## Historical checks
+
+The sections below describe older revisions and access conditions. Use the
+December table above for the latest comparison.
+
+[October 29 catalog](receipts/free-models-catalog-20261029.json) ·
+[October 17 catalog](receipts/free-models-catalog-20261017.json) ·
+[October 1 catalog](receipts/free-models-catalog-20261001.json)
 
 ### October 30 independent model checks
 

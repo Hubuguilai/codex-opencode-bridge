@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-21T13:36:10.545751+00:00",
+  "source": "https://opencode.ai/inference/v1/models",
+  "selection": {
+    "type": "chat",
+    "cost.text.input.price": 0,
+    "cost.text.output.price": 0
+  },
+  "publicAndAuthenticatedIdsMatch": true,
+  "models": [
+    {
+      "id": "big-pickle",
+      "name": "Big Pickle",
+      "api": "chat-completions",
+      "tools": true
+    },
+    {
+      "id": "deepseek-v4.1-flash-free",
+      "name": "DeepSeek V4.1 Flash 1214 Free",
+      "api": "chat-completions",
+      "tools": true
+    },
+    {
+      "id": "flint-v1.1-free",
+      "name": "Flint 1.1 Free",
+      "api": "chat-completions",
+      "tools": true
+    },
+    {
+      "id": "hy4-flash-free",
+      "name": "Hy4 flash Free",
+      "api": "chat-completions",
+      "tools": true
+    },
+    {
+      "id": "iceman-free",
+      "name": "Iceman Free",
+      "api": "chat-completions",
+      "tools": true
+    },
+    {
+      "id": "mimo-v2.6-flash-free",
+      "name": "MiMo-V2.6-Flash Free",
+      "api": "chat-completions",
+      "tools": true
+    },
+    {
+      "id": "muse-ember-1.1-free",
+      "name": "Muse Ember 1.1 Free",
+      "api": "responses",
+      "tools": true
+    },
+    {
+      "id": "nemotron-3.5-lightning-free",
+      "name": "Nemotron 3.5 Lightning Free",
+      "api": "chat-completions",
+      "tools": true
+    },
+    {
+      "id": "nemotron-3.5-super-vl-free",
+      "name": "Nemotron 3.5 Super VL Free",
+      "api": "chat-completions",
+      "tools": true
+    },
+    {
+      "id": "subq-savant-1.4-free",
+      "name": "SubQ Savant 1.4 Free",
+      "api": "responses",
+      "tools": true
+    }
+  ]
+}

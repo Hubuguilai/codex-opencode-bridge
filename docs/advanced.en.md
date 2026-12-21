@@ -1,10 +1,8 @@
 # codex-opencode-bridge
 
-> **Catalog update — 2026-10-29:** Muse Spark 1.3 Contributor Free, Space Bunny
-> and LongCat are absent from the current API. Their profiles and test evidence
-> below are historical, not recommendations for new installations. Start with
-> Big Pickle and consult the [current catalog](free-models.md). Do not substitute
-> paid models for missing free IDs.
+> **December 21, 2026** · None of the ten zero-price chat IDs returned text
+> in the signed-in check. See [current results](free-models.md) before installing.
+> Older examples involving Muse Spark describe a historical profile.
 
 Use supported OpenCode models from Codex's model menu, with file and command
 execution handled by Codex. The bridge runs locally through the official OpenCode
@@ -13,7 +11,7 @@ runtime and your own model access.
 [中文说明](README.zh-CN.md) · [Model access](opencode-access.md) ·
 [Verification](verification.md) · [Release checklist](release-readiness.json)
 
-**Experimental candidate: 0.2.0-rc.1.** See the [publication scope and deferred gates](public-release.md). The installer is implemented, but a
+**Experimental candidate 0.2.0-rc.2** · See the [publication scope and deferred gates](public-release.md). The installer is implemented, but a
 complete clean-machine desktop installation has not passed acceptance. Public availability does not certify the untested paths. Upgrade and model-selection lifecycle checks have passed;
 clean-client acceptance, current-release full model workflows and some first-install recovery remain open. Do not interpret an install
 success message as certification of the model picker or every Codex feature.
@@ -23,25 +21,23 @@ success message as certification of the model picker or every Codex feature.
 The first target is **macOS arm64**. macOS x64 has not been exercised; Windows and
 Linux desktop installation are not certified. Install Codex and Node.js **22.19+
 with npm** first. Python 3 is required for the file-tool compatibility aliases.
-Git is needed when the installer downloads Router. Automatic Node installation is
-not implemented.
+Git is needed when the installer downloads Router. The setup script can prepare a private Node installation.
 
 1. Follow [OpenCode account and model access](opencode-access.md). Use your own
    account; keys belong in a local login flow, not a chat or Git repository. Check
    that the exact model answers in OpenCode.
 2. Download the public repository; GitHub login is not required.
-3. Run the installer from the repository directory, or copy the Prompt below into
+3. Run the installer from the repository directory, or copy the README prompt into
    Codex with this repository open.
 
 ```sh
 git clone https://github.com/Hubuguilai/codex-opencode-bridge.git
 cd codex-opencode-bridge
-node bin/bridge.mjs install
-node bin/bridge.mjs verify --live
+bash scripts/start.sh setup --live
 ```
 
 The installer reuses a compatible Router or downloads its pinned upstream source,
-installs a private OpenCode 2.0.18 runtime, prepares the two default models, starts
+installs a private OpenCode 2.0.18 runtime, prepares Big Pickle on a fresh setup, starts
 a local service, checks its health, and registers the models through Router.
 It applies a shipped, version-checked Router compatibility change for strict image
 rejection on these routes, retaining protected original source backups. Unknown
@@ -55,20 +51,19 @@ random text reply and a temporary file task for each model, then uploaded and to
 for Muse. It leaves private receipts in the installation's `verification` directory.
 Use `verify --live --route bridge` to isolate the bridge from Router when diagnosing
 failures. Image checks use the installed model's declared capability, not a Router
-vision fallback. The latest full Router check passed both models’ text/file tasks
+vision fallback. A September Router check passed both models’ text/file tasks
 and Muse uploaded and actual tool-returned images, with byte integrity checked.
 [Earlier failures and the latest evidence](verification.md#image-byte-integrity-and-task-history-isolation)
 remain recorded; this does not prove every long-history vision task is reliable.
 The verifier requires an actual `view_image` event for the expected file and the
 correct image-only answer; command/OCR fallback does not pass that check.
 This does not certify the Desktop picker,
-permissions, full workflows or long context. Access/quota failure stops remaining
-model checks. `doctor` and `status` remain read-only without model inference.
+permissions, full workflows or long context. Authentication and access failures stop verification. A provider
+429 ends only the affected model’s check. `doctor` and `status` remain read-only without model inference.
 
 After successful installation, fully quit and reopen Codex. Look for:
 
 - **Big Pickle (OpenCode Native Bridge)**
-- **Muse Spark 1.3 Contributor Free (OpenCode Native Bridge)**
 
 Select a model in the same menu used for GPT models. A new chat is recommended for
 first verification. Menu visibility, a text answer, a successful file task, and
@@ -76,27 +71,12 @@ image understanding are separate checks. Existing manually configured entries ma
 have older names; the installer refuses identity collisions rather than adopting
 them without ownership records.
 
-## Copy this installation Prompt into Codex
+## Installation prompt
 
-```text
-Install this codex-opencode-bridge checkout using its maintained installer.
-Read README.md, docs/desktop-install.md and docs/opencode-access.md first.
-Check macOS, Node 22.19+/npm, Git, Python 3, Codex, existing Router/configuration,
-and my OpenCode model access. Preserve existing GPT models, other providers and
-login. Do not ask me to paste credentials into chat; use local login flows.
-Run the repository's install command. Use its existing backup and ownership
-checks; do not bypass conflicts or erase incomplete installation records.
-If human login or a Codex restart is necessary, explain that exact action.
-After installation, run verify --live using my model access, report each result,
-and then verify the actual model menu and independently test text,
-file reading, file creation/modification, a follow-up turn and an applicable
-permission denial. For Muse, test both an uploaded image and a view_image result
-with image-only details unknown from the prompt. Record actual outcomes and
-unverified checks separately. Do not claim native-GPT equivalence or complete
-installation just because a service is healthy or a model answers a greeting.
-```
+Use the [README prompt](../README.md#1-let-codex-install-it) and
+[installation runbook](agent-install.md) for the current setup steps.
 
-## Models and current evidence
+## Historical model evidence
 
 Last documentation reconciliation: **2026-09-30**. Catalog capacity and a configured
 compression threshold are not proof of reliable full-capacity reasoning.
@@ -161,7 +141,7 @@ New managed installations run a content-verified code copy under their installat
 - **Choose models on the first install:** use `--models` with documented exact IDs.
 - **Change installed models:** finish active tasks, then pass the complete desired
   list to `node bin/bridge.mjs models --models opencode/big-pickle` to keep only
-  Big Pickle, or `node bin/bridge.mjs models --models opencode/big-pickle,opencode/muse-spark-1.3-contributor-free`
+  Big Pickle, or `node bin/bridge.mjs models --models opencode/big-pickle,opencode/mimo-v2.6-flash-free`
   to enable both. This updates the service allowlist and Router catalog together.
   It preserves the local token and checks service health before publication.
   A failure restores the original selection; reopen Codex and verify actual tasks.

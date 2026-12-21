@@ -26,6 +26,8 @@ test('ownership conflict never starts verification or force recovery',async()=>{
  const result=await setupForUser({live:true},{run,installDesktop:async()=>{throw Error('Existing incompatible Router');},verifyInstalled:()=>{throw Error('must not run');}});
  assert.equal(result.category,'legacy_configuration');assert.equal(result.installed,false);
  assert.match(onboardingNext('rate_limit'),/不要反复/);
+ assert.match(onboardingNext('upstream_transport'),/连接失败/);
+ assert.match(onboardingNext('generation_failed'),/信息不足/);
 });
 test('login never prompts for secrets through a noninteractive agent process',()=>{
  assert.throws(()=>loginProvider({tty:false,install:()=>{throw Error('must not install');}}),/本地终端/);

@@ -19,6 +19,7 @@ errors; some upstream generation failures still use a broad category.
 | `context_length_exceeded` | Provider explicitly reported input context overflow | Compact or reduce the conversation in Codex; the bridge does not truncate it |
 | `output_limit_exceeded` | Provider stopped at its output limit | Reduce the requested answer size; this is distinct from input overflow |
 | `upstream_tool_schema` | Provider explicitly rejected tool schema/arguments | Check model/tool compatibility and preserve the failing case |
+| `upstream_transport` / HTTP 502 | OpenCode reported a transport failure | Check service and connection health. This alone cannot establish remaining quota or the cause of a disconnect. |
 | `generation_failed` | No recognized safe category was available | Inspect private diagnostics; do not infer quota or context overflow |
 | `request_cancelled` / HTTP 504 | Cancellation or deadline | Check whether the client cancelled, whether the model was slow, and whether the session cleaned up |
 | Stream closes without completion | No completed answer was received | Record the final stream event and matching runtime error; do not treat partial text as success |
@@ -70,6 +71,9 @@ credentials or private conversations are not needed in an issue report.
 先区分本地桥接和上游模型：本地令牌错误不等于 OpenCode 登录失败，本地忙碌不等于
 供应商额度用尽，请求字节超限也不等于模型上下文窗口超限。
 
+`upstream_transport` 表示 OpenCode 报告了连接故障。桥接返回的 502 无法说明
+账号额度是否耗尽。遇到上游 429 时，停止重试该模型，其他已选模型各自验证。
+
 当前仍有较宽泛的 `generation_failed` 分类，不能仅凭这一行断言一定是上下文、
 网络或模型能力问题。需要结合私有运行日志进一步判断。长时间没有结果时，也不要
 直接删除锁或重启另一份服务；先检查原进程和请求是否仍在运行。
@@ -108,8 +112,9 @@ Legacy installations need migration before these managed commands can be used.
 
 `verify --live` makes real model requests and can consume your account's quota.
 Read its per-model checks: a completed service startup or model listing is not an
-inference result. `authentication`, `model_access` and `rate_limit` stop subsequent
-model checks; use your local provider login/access page and do not loop retries.
+inference result. `authentication` and `model_access` stop subsequent model checks.
+A provider `rate_limit` ends the affected model's check. Other explicitly selected
+models continue independently. A partial pass still fails overall verification.
 A `verification_assertion` means the client turn completed but did not meet the
 expected test outcome. Image diagnostics report final-text length and whether the
 expected digit group appeared, without saving raw model output. Earlier successful

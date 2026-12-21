@@ -24,6 +24,7 @@ test('Local busy/auth, provider denial, context and byte limits stay distinct',(
   ['OpenCode returned HTTP 401.','runtime_configuration'],['A valid local bridge Bearer token is required.','local_authentication'],
   ['HTTP 403: access was rejected; this does not establish quota exhaustion.','model_access'],
   ['HTTP 429: rate or quota limit','rate_limit'],['context_length_exceeded','context_limit'],
+  ['upstream_transport','upstream_transport'],['stream disconnected before completion: OpenCode reported a provider transport failure.','upstream_transport'],
   ['Request exceeds the byte limit; nothing was truncated.','input_size'],['upstream_tool_schema','tool_parameters'],
   ['generation_failed: do not assume quota exhaustion','generation_failed'],['stream disconnected before completion: OpenCode generation failed.','generation_failed'],['output_limit_exceeded','output_limit'],
  ];for(const [message,category]of cases)assert.equal(classifyVerificationError(message),category);
@@ -38,6 +39,26 @@ for(const category of ['model_access','bridge_busy','runtime_configuration'])tes
  let count=0;const result=await verifyInstalled({directory,live:true,route:'bridge'},{checkBridge:async()=>{},checkIdle:async()=>{},verifyClientRoute:async({model})=>{count++;return {model,passed:false,errorCategory:category};}});
  assert.equal(count,1);assert.equal(result.passed,false);assert.equal(result.stopReason,category);assert.equal(result.stoppedEarly,true);assert.deepEqual(result.skippedModels,[models[1]]);assert.equal(fs.statSync(result.receipt).mode&0o777,0o600);assert.equal(result.routerForwardingVerified,false);
  assert.ok(!fs.existsSync(path.join(directory,'.installation-lock')));
+});
+
+for(const category of ['rate_limit','upstream_transport'])test(`A single ${category} preserves the failed check and continues to the next selected model once`,async t=>{
+ const directory=root(t),prepared=path.join(directory,'prepared'),models=['opencode/big-pickle','opencode/mimo-v2.6-flash-free'];
+ prepareDirectory(prepared,{models});
+ const code=stageRelease(path.join(directory,'releases'));
+ fs.writeFileSync(path.join(directory,'desktop-install.json'),JSON.stringify({kind:'bridge-desktop-install',status:'installed',prepared,plan:path.join(directory,'router-plan'),routerRoot:path.join(directory,'router'),release:code.directory,models}));
+ const calls=[];
+ const result=await verifyInstalled({directory,live:true,route:'bridge'},{
+  checkBridge:async()=>{},checkIdle:async()=>{},verifyClientRoute:async({model})=>{
+   calls.push(model);
+   return model===models[0]?{model,passed:false,errorCategory:category}:{model,passed:true};
+  },
+ });
+ assert.deepEqual(calls,models);
+ assert.deepEqual(result.skippedModels,[]);
+ assert.equal(result.passed,false);
+ assert.equal(result.models[0].errorCategory,category);
+ assert.equal(result.models[1].passed,true);
+ assert.deepEqual(JSON.parse(fs.readFileSync(result.receipt)).models,result.models);
 });
 
 test('Verification reads the final answer rather than concatenating commentary into it',()=>{

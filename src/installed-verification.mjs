@@ -34,9 +34,10 @@ export async function verifyInstalled({directory=path.join(os.homedir(),'.local/
    result.nativeImageInput=nativeImages===true;
    if(routerAdvertisesImages&&!nativeImages)result.routerAddsImageCapability=true;
    report.models.push(result);save(receipt,report);
-   if(['authentication','model_access','rate_limit','local_authentication','runtime_configuration','bridge_busy'].includes(result.errorCategory)){
+   // A provider 429 ends this model's check. It says nothing about the other selected IDs.
+   if(['authentication','model_access','local_authentication','runtime_configuration','bridge_busy'].includes(result.errorCategory)){
     report.stoppedEarly=true;report.stopReason=result.errorCategory;
-    if(['authentication','model_access','rate_limit'].includes(result.errorCategory))report.stoppedOnAccessFailure=true;
+    if(['authentication','model_access'].includes(result.errorCategory))report.stoppedOnAccessFailure=true;
     break;
    }
   }

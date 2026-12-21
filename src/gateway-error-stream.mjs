@@ -5,6 +5,7 @@ export function gatewayFailure(error){
  const message=typeof error?.message==='string'?error.message:'';
  const status=/provider returned HTTP (401|403|429)\b/i.exec(message)?.[1];
  if(status)return {code:'upstream_access_or_quota',message:`OpenCode provider returned HTTP ${status}: ${status==='401'?'authentication rejected':status==='403'?'model access rejected':'rate or quota limit reached'}.`};
+ if(error?.code==='upstream_transport'||/OpenCode reported a provider transport failure\./i.test(message))return {code:'upstream_transport',message:'OpenCode reported a provider transport failure.'};
  if(/Request cancelled or deadline exceeded\./.test(message))return {code:'request_cancelled',message:'Request cancelled or deadline exceeded.'};
  if(/provider explicitly reported that the input exceeds its context limit/i.test(message))return {code:'context_length_exceeded',message:'The provider explicitly reported that the input exceeds its context limit. Compact the conversation in Codex.'};
  return {code:'gateway_upstream_error',message:'The gateway reported an upstream failure. Inspect protected bridge service diagnostics for the safe failure code.'};

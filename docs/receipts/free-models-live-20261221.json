@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-21",
+  "baseCommit": "8769c1f7eaac09ba25be3cc99f1b11733847389a",
+  "route": "Signed-in official OpenCode runtime, local bridge, real Codex app-server with isolated client state",
+  "accountConnectionVerified": true,
+  "paidFallback": false,
+  "managedVersion": "2.0.18",
+  "comparisonVersion": "2.6.6",
+  "checkedAt": {
+    "2.0.18": "2026-12-21T13:36:28.120Z",
+    "2.6.6": "2026-12-21T13:46:54.939Z"
+  },
+  "checksPerModelAndRuntime": {
+    "exactText": "failed",
+    "codexFileTools": "not reached",
+    "bridgeStatus": 502,
+    "bridgeCodeAtTestTime": "generation_failed",
+    "provider429Observed": false
+  },
+  "providerErrorByRuntime": [
+    {
+      "model": "opencode/big-pickle",
+      "2.0.18": "provider.transport",
+      "2.6.6": "provider.transport"
+    },
+    {
+      "model": "opencode/mimo-v2.6-flash-free",
+      "2.0.18": "provider.transport",
+      "2.6.6": "provider.transport"
+    },
+    {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "2.0.18": "provider.transport",
+      "2.6.6": "provider.transport"
+    },
+    {
+      "model": "opencode/iceman-free",
+      "2.0.18": "provider.transport",
+      "2.6.6": "provider.transport"
+    },
+    {
+      "model": "opencode/nemotron-3.5-super-vl-free",
+      "2.0.18": "provider.transport",
+      "2.6.6": "provider.transport"
+    },
+    {
+      "model": "opencode/nemotron-3.5-lightning-free",
+      "2.0.18": "provider.transport",
+      "2.6.6": "provider.transport"
+    },
+    {
+      "model": "opencode/hy4-flash-free",
+      "2.0.18": "provider.transport",
+      "2.6.6": "provider.transport"
+    },
+    {
+      "model": "opencode/subq-savant-1.4-free",
+      "2.0.18": null,
+      "2.6.6": "provider.transport"
+    },
+    {
+      "model": "opencode/muse-ember-1.1-free",
+      "2.0.18": null,
+      "2.6.6": "provider.transport"
+    },
+    {
+      "model": "opencode/flint-v1.1-free",
+      "2.0.18": null,
+      "2.6.6": "provider.transport"
+    }
+  ],
+  "nullMeaning": "OpenCode did not expose a structured provider error.",
+  "passed": [],
+  "profilesAdded": [],
+  "desktopPickerTested": false,
+  "imagesTested": false
+}

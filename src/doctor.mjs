@@ -2,6 +2,7 @@ import {spawnSync} from 'node:child_process';
 import {findOpenCode} from './config.mjs';
 import {MODEL_PROFILES} from './model-profiles.mjs';
 import {supportedNode} from './prerequisites.mjs';
+import {runtimeVersion} from './runtime-install.mjs';
 
 // Read-only preflight: do not create tokens, install packages, read credentials,
 // start services or send model requests. Runtime entitlement is a separate gate.
@@ -17,7 +18,7 @@ export function doctor({env=process.env,platform=process.platform,node=process.v
  else{
   const result=run(binary,['--version'],{encoding:'utf8',timeout:10000,env});
   const version=String(result.stdout||'').trim().match(/(?:^|[^0-9])(\d+\.\d+\.\d+)\b/)?.[1];
-  add('opencode',result.status===0&&version==='2.0.18',version?'OpenCode '+version:'OpenCode version could not be read.','This candidate is verified with official OpenCode 2.0.18. Other versions require compatibility validation; no automatic downgrade is performed.');
+  add('opencode',result.status===0&&version===runtimeVersion,version?'OpenCode '+version:'OpenCode version could not be read.',`The managed installation uses official OpenCode ${runtimeVersion}. Validate other versions separately. No automatic downgrade is performed.`);
  }
  const codex=run('codex',['--version'],{encoding:'utf8',timeout:10000,env});
  const codexVersion=String(codex.stdout||'').trim().match(/(?:^|[^0-9])(\d+\.\d+\.\d+)\b/)?.[1];

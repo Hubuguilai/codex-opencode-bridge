@@ -130,10 +130,10 @@ installation. See [revision-specific receipts](verification.md).
 
 ## Access and quota failures
 
-A listed model is not an entitlement guarantee. A live acceptance suite stops
-on upstream access/quota denial. The matrix stops further model runs on HTTP 429;
-no alternate account or model is used to escape that quota. Preserve the negative
-receipt and inspect the provider's account/availability state before a later run.
+An upstream denial stops the affected model's acceptance suite. The matrix
+records the status and continues once for each remaining exact ID explicitly
+selected with `--models`. It never retries a denied request with another model
+or account. Preserve each receipt and respect the provider's retry guidance.
 The full-suite regression after the session-ID change encountered access/quota
 denial; it must not be described as a successful generation regression.
 

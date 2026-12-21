@@ -1,14 +1,12 @@
 # Get an OpenCode account and key, then let Codex install the bridge
 
-> **Catalog update — 2026-10-29:** Muse Spark 1.3 Contributor Free, Space Bunny
-> and LongCat are absent from the current API. Their profiles and test evidence
-> below are historical, not recommendations for new installations. Start with
-> Big Pickle and consult the [current catalog](free-models.md). Do not substitute
-> paid models for missing free IDs.
+> **December 21, 2026** · None of the ten zero-price chat IDs returned text
+> in the signed-in check. See [current results](free-models.md) before installing.
+> Older examples involving Muse Spark describe a historical profile.
 
 You need a browser and a working local Codex chat. You do not need to install
 OpenCode Desktop or buy Go first. To try Big Pickle without an account, start
-with the [README install prompt](../README.md#2-paste-this-into-codex); return here
+with the [README install prompt](../README.md#1-let-codex-install-it); return here
 if authentication is needed.
 
 [中文详细教程](opencode-access.md)
@@ -69,7 +67,7 @@ Contributor Free** name, not a similarly named paid model.
 
 ## 6. Paste the README prompt into Codex
 
-Return to [step 2 in the README](../README.md#2-paste-this-into-codex), copy its
+Return to [step 1 in the README](../README.md#1-let-codex-install-it), copy its
 whole prompt, and send it in a working **local** Codex chat. Codex downloads the
 project and prepares dependencies. You do not have to clone it yourself.
 
@@ -87,9 +85,9 @@ the key, and do not start a new installation conversation.
 
 ## 7. Verify and select the model
 
-Codex should report actual text/file checks, plus images if you selected Muse.
-After they pass, fully quit/reopen Codex and select **Big Pickle (OpenCode Native
-Bridge)** or the optional **Muse Spark 1.3 Contributor Free (OpenCode Native Bridge)**.
+Check the text and file results for each selected model. After both checks
+pass, reopen Codex and choose the verified model in the menu. The default
+profile is **Big Pickle (OpenCode Native Bridge)**.
 
 An optional upstream check in OpenCode's own terminal UI is `/connect` →
 **OpenCode Zen** → enter key, then `/models` → exact model → “Reply OK”. You may
@@ -103,6 +101,7 @@ for this check, but a separate desktop installation is not required by the promp
 | No key | Correct workspace → API Keys → Create API Key, or use the new-user Copy Key shortcut. |
 | 401 / Invalid API key | Copy the complete key using the website button and enter it in local login again. |
 | 403 / country unavailable | Check model/region eligibility. Reinstallation, payment or changing keys is not a guaranteed remedy. |
+| 502 / `upstream_transport` | Check connectivity and service status. This error alone cannot establish a quota limit. |
 | 429 / quota / rate limit | Check Usage/Billing and the provider's reset guidance; stop retries. |
 | Model visible but tasks fail | Use the README diagnostic prompt with the error text, without credentials. |
 
